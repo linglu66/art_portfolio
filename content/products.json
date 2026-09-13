@@ -8,7 +8,7 @@
     },
     "price": "$30.00",
     "inventory": 10,
-    "image": "/images/reaching_placed.png",
+    "image": "/images/lightbg/reaching_lightbg.png",
     "description": "Reaching talisman print. Risograph printed, 5 x 15 inches."
   },
   {
@@ -20,7 +20,7 @@
     },
     "price": "$30.00",
     "inventory": 10,
-    "image": "/images/grounding_placed.png",
+    "image": "/images/lightbg/grounding_lightbg.png",
     "description": "Grounding talisman print. Risograph printed, 5 x 15 inches."
   },
   {
@@ -32,7 +32,7 @@
     },
     "price": "$30.00",
     "inventory": 10,
-    "image": "/images/serenity_placed.png",
+    "image": "/images/lightbg/serenity_lightbg.png",
     "description": "Serenity talisman print. Risograph printed, 5 x 15 inches."
   },
   {
@@ -44,7 +44,7 @@
     },
     "price": "$30.00",
     "inventory": 10,
-    "image": "/images/product_photos/animal_crossing.png",
+    "image": "/images/lightbg/fish_poster_lightbg.png",
     "description": "Fish of Animal Crossing print. Risograph printed, 11 x 17 inches."
   },
   {
@@ -56,7 +56,7 @@
     },
     "price": "$15.00",
     "inventory": 10,
-    "image": "/images/product_photos/apple_worm.JPG",
+    "image": "/images/lightbg/apple_worm_lightbg.png",
     "description": "Apple worm illustration. Risograph printed, 7.5 x 5.8 inches."
   },
   {
@@ -80,7 +80,7 @@
     },
     "price": "$20.00",
     "inventory": 10,
-    "image": "/images/product_photos/duckgrid.png",
+    "image": "/images/lightbg/duckgrid_lightbg.png",
     "description": "Duck studies print. Risograph printed, 8.5 x 8.5 inches."
   },
   {
@@ -92,7 +92,7 @@
     },
     "price": "$15.00",
     "inventory": 15,
-    "image": "/images/product_photos/double_clover.png",
+    "image": "/images/lightbg/double_clover_lightbg.png",
     "description": "Double clover illustration. Limited run of 15. Risograph printed, 7.5 x 5.8 inches."
   },
   {
@@ -104,7 +104,7 @@
     },
     "price": "$28.00",
     "inventory": 5,
-    "image": "/images/product_photos/double_blossom.png",
+    "image": "/images/lightbg/double_blossom_lightbg.png",
     "description": "Double blossom illustration. Risograph printed, 11 x 15 inches."
   },
   {
@@ -116,7 +116,7 @@
     },
     "price": "$20.00",
     "inventory": 10,
-    "image": "/images/bloom_placed.png",
+    "image": "/images/lightbg/bloom_lightbg.png",
     "description": "Bloom illustration. Risograph printed, 8.5 x 11 inches."
   },
   {
@@ -128,7 +128,7 @@
     },
     "price": "$15.00",
     "inventory": 10,
-    "image": "/images/nishiki_placed.png",
+    "image": "/images/lightbg/nishiki_lightbg.png",
     "description": "Nishiki illustration. Risograph printed, 5 x 7 inches."
   },
   {
@@ -140,7 +140,19 @@
     },
     "price": "$28.00",
     "inventory": 10,
-    "image": "/images/duckstack_placed.png",
+    "image": "/images/lightbg/duckstack_lightbg.png",
     "description": "Duck stack illustration. Risograph printed, 11 x 17 inches."
+  },
+  {
+    "slug": "figures-of-speech",
+    "title": "Figures of Speech",
+    "priceIds": {
+      "test": "",
+      "live": "price_1UFIxEGWYyY2k4ZoSdk4mjU3"
+    },
+    "price": "$16.00",
+    "inventory": 10,
+    "image": "/images/lightbg/figspech.png",
+    "description": "Figures of Speech zine — a collection of words, feelings and gestural studies. Risograph printed and hand-bound."
   }
 ]
