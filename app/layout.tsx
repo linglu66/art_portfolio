@@ -9,11 +9,11 @@ const base = '';
 // Without these, link previews fall back to the favicon and render it blown up.
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.fishlooker.com"),
-  title: "Ling Lu",
-  description: "Illustration, risograph prints and comics by Ling Lu / fishlooker.",
+  title: "Ling",
+  description: "Illustration, risograph prints and comics by Ling / fishlooker.",
   openGraph: {
-    title: "Ling Lu",
-    description: "Illustration, risograph prints and comics by Ling Lu / fishlooker.",
+    title: "Ling",
+    description: "Illustration, risograph prints and comics by Ling / fishlooker.",
     url: "https://www.fishlooker.com",
     siteName: "fishlooker",
     type: "website",
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
         url: "/images/product_photos/banner.png",
         width: 756,
         height: 754,
-        alt: "A spread of risograph prints by Ling Lu",
+        alt: "A spread of risograph prints by Ling",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ling Lu",
-    description: "Illustration, risograph prints and comics by Ling Lu / fishlooker.",
+    title: "Ling",
+    description: "Illustration, risograph prints and comics by Ling / fishlooker.",
     images: ["/images/product_photos/banner.png"],
   },
 }

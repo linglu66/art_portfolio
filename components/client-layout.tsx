@@ -31,7 +31,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             .replace(/^./, c => c.toLowerCase())}
         </div>
         <div className="flex items-center gap-2">
-          ling lu / fishlooker
+          ling / fishlooker
           <a href="https://instagram.com/fishlooker" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <Instagram size={20} strokeWidth={2} />
           </a>
