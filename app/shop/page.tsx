@@ -45,16 +45,16 @@ export default function ShopPage() {
                   <p className="text-xl font-bold mb-4">{product.price}</p>
 
                   {notListed ? (
-                    <Button className="w-full" disabled>
+                    <Button className="w-full bg-gray-200 text-gray-900 hover:bg-gray-300" disabled>
                       coming soon
                     </Button>
                   ) : soldOut ? (
-                    <Button className="w-full" disabled>
+                    <Button className="w-full bg-gray-200 text-gray-900 hover:bg-gray-300" disabled>
                       sold out
                     </Button>
                   ) : (
                     <Button
-                      className="w-full"
+                      className="w-full bg-gray-200 text-gray-900 hover:bg-gray-300"
                       disabled={maxedOut}
                       onClick={() => add(product.slug)}
                     >
