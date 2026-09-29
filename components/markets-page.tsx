@@ -63,7 +63,7 @@ export default function MarketsPage() {
         <div className="text-base md:text-lg md:sticky md:top-8 md:self-start">
           <p className="text-3xl font-semibold">hello!</p>
           <p className="mt-4 mb-4">
-            i&apos;m ling lu (fishlooker), an illustrator and comic artist in
+            i&apos;m ling (fishlooker), an illustrator and comic artist in
             new york.
           </p>
           <p className="mb-4">

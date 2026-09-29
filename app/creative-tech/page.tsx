@@ -23,7 +23,7 @@ export default function CreativeTechPage() {
       <div className="flex-none md:flex-1 p-6 md:p-8 flex flex-col justify-start pt-8 md:pt-24 overflow-visible md:overflow-hidden">
         {/* Header */}
         <div className="mb-12">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">ling lu</h1>
+          <h1 className="text-4xl md:text-6xl font-bold mb-6">ling</h1>
           <p className="text-lg text-gray-700 leading-relaxed">
             I'm a creative technologist and artist based in New York. I make interactive experiences, hardware devices, and printed matter — things that use the language of technology to talk about something softer. Formerly a product designer at Stripe and Cash App.
           </p>
