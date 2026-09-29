@@ -4,7 +4,7 @@
     "title": "Reaching Talisman",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVHGWYyY2k4ZoqKzcgnee"
     },
     "price": "$25.00",
     "inventory": 10,
@@ -16,7 +16,7 @@
     "title": "Grounding Talisman",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVIGWYyY2k4ZoON8qgpXH"
     },
     "price": "$25.00",
     "inventory": 10,
@@ -28,7 +28,7 @@
     "title": "Serenity Talisman",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVIGWYyY2k4Zo7TRDH0Dh"
     },
     "price": "$25.00",
     "inventory": 10,
@@ -136,7 +136,7 @@
     "title": "Double Luck",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVKGWYyY2k4Zo9Rsm8N6U"
     },
     "price": "$30.00",
     "inventory": 10,
@@ -148,7 +148,7 @@
     "title": "Heron",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVKGWYyY2k4ZoI4ZfVnUY"
     },
     "price": "$30.00",
     "inventory": 10,
@@ -160,7 +160,7 @@
     "title": "Katamari Cousins",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVKGWYyY2k4ZoxHLVcjEG"
     },
     "price": "$30.00",
     "inventory": 10,
@@ -172,7 +172,7 @@
     "title": "Golden Hour",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVLGWYyY2k4Zo6gmqZdpQ"
     },
     "price": "$30.00",
     "inventory": 10,
@@ -184,7 +184,7 @@
     "title": "Afternoon Light",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVLGWYyY2k4ZoOJs2V7v0"
     },
     "price": "$30.00",
     "inventory": 10,
@@ -196,7 +196,7 @@
     "title": "Playtime",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVLGWYyY2k4Zo6tgZwxOa"
     },
     "price": "$25.00",
     "inventory": 10,
@@ -208,7 +208,7 @@
     "title": "Lucky Girl",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVMGWYyY2k4ZoR7zgr4U5"
     },
     "price": "$15.00",
     "inventory": 10,
@@ -220,7 +220,7 @@
     "title": "Blueberries",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVMGWYyY2k4ZoTIRJNDhK"
     },
     "price": "$15.00",
     "inventory": 10,
@@ -232,7 +232,7 @@
     "title": "Frog Dance",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVMGWYyY2k4ZoZ10XdV8n"
     },
     "price": "$15.00",
     "inventory": 10,
@@ -244,7 +244,7 @@
     "title": "Roads",
     "priceIds": {
       "test": "",
-      "live": ""
+      "live": "price_1ULAVNGWYyY2k4ZoaT2CUZKk"
     },
     "price": "$15.00",
     "inventory": 10,
