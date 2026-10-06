@@ -8,6 +8,7 @@
     },
     "price": "$25.00",
     "inventory": 10,
+    "size": "medium",
     "image": "/images/lightbg/reaching_lightbg.png",
     "description": "Reaching talisman print. Risograph printed, 5 x 15 inches."
   },
@@ -20,6 +21,7 @@
     },
     "price": "$25.00",
     "inventory": 10,
+    "size": "medium",
     "image": "/images/lightbg/grounding_lightbg.png",
     "description": "Grounding talisman print. Risograph printed, 5 x 15 inches."
   },
@@ -32,6 +34,7 @@
     },
     "price": "$25.00",
     "inventory": 10,
+    "size": "medium",
     "image": "/images/lightbg/serenity_lightbg.png",
     "description": "Serenity talisman print. Risograph printed, 5 x 15 inches."
   },
@@ -44,6 +47,7 @@
     },
     "price": "$30.00",
     "inventory": 10,
+    "size": "large",
     "image": "/images/lightbg/fish_poster_lightbg.png",
     "description": "Fish of Animal Crossing print. Risograph printed, 11 x 17 inches."
   },
@@ -56,6 +60,7 @@
     },
     "price": "$15.00",
     "inventory": 10,
+    "size": "small",
     "image": "/images/lightbg/apple_worm_lightbg.png",
     "description": "Apple worm illustration. Risograph printed, 7.5 x 5.8 inches."
   },
@@ -68,6 +73,7 @@
     },
     "price": "$20.00",
     "inventory": 10,
+    "size": "medium",
     "image": "/images/lightbg/duckgrid_lightbg.png",
     "description": "Duck studies print. Risograph printed, 8.5 x 8.5 inches."
   },
@@ -80,6 +86,7 @@
     },
     "price": "$15.00",
     "inventory": 15,
+    "size": "small",
     "image": "/images/lightbg/double_clover_lightbg.png",
     "description": "Double clover illustration. Limited run of 15. Risograph printed, 7.5 x 5.8 inches."
   },
@@ -92,6 +99,7 @@
     },
     "price": "$28.00",
     "inventory": 5,
+    "size": "large",
     "image": "/images/lightbg/double_blossom_lightbg.png",
     "description": "Double blossom illustration. Risograph printed, 11 x 15 inches."
   },
@@ -104,6 +112,7 @@
     },
     "price": "$20.00",
     "inventory": 10,
+    "size": "medium",
     "image": "/images/lightbg/bloom_lightbg.png",
     "description": "Bloom illustration. Risograph printed, 8.5 x 11 inches."
   },
@@ -116,6 +125,7 @@
     },
     "price": "$15.00",
     "inventory": 10,
+    "size": "small",
     "image": "/images/lightbg/nishiki_lightbg.png",
     "description": "Nishiki illustration. Risograph printed, 5 x 7 inches."
   },
@@ -128,6 +138,7 @@
     },
     "price": "$28.00",
     "inventory": 10,
+    "size": "large",
     "image": "/images/lightbg/duckstack_lightbg.png",
     "description": "Duck stack illustration. Risograph printed, 11 x 17 inches."
   },
@@ -140,6 +151,8 @@
     },
     "price": "$30.00",
     "inventory": 10,
+    "size": "large",
+    "new": true,
     "image": "/images/product_photos/double_luck.png",
     "description": "Double luck illustration. Risograph printed, 11 x 17 inches."
   },
@@ -152,6 +165,8 @@
     },
     "price": "$30.00",
     "inventory": 10,
+    "size": "large",
+    "new": true,
     "image": "/images/product_photos/heron.png",
     "description": "Heron illustration. Risograph printed, 11 x 16 inches."
   },
@@ -164,6 +179,8 @@
     },
     "price": "$30.00",
     "inventory": 10,
+    "size": "large",
+    "new": true,
     "image": "/images/product_photos/katamari.png",
     "description": "Katamari cousins poster. Risograph printed, 11 x 17 inches."
   },
@@ -176,6 +193,8 @@
     },
     "price": "$30.00",
     "inventory": 10,
+    "size": "large",
+    "new": true,
     "image": "/images/lightbg/walk2_lightbg.png",
     "description": "Golden hour illustration. Risograph printed, 11 x 17 inches."
   },
@@ -188,6 +207,8 @@
     },
     "price": "$30.00",
     "inventory": 10,
+    "size": "large",
+    "new": true,
     "image": "/images/lightbg/walk_lightbg.png",
     "description": "Afternoon light illustration. Risograph printed, 11 x 17 inches."
   },
@@ -200,6 +221,8 @@
     },
     "price": "$25.00",
     "inventory": 10,
+    "size": "large",
+    "new": true,
     "image": "/images/lightbg/cat_lightbg.png",
     "description": "Playtime cat illustration. Risograph printed, 11 x 16 inches."
   },
@@ -212,6 +235,8 @@
     },
     "price": "$15.00",
     "inventory": 10,
+    "size": "small",
+    "new": true,
     "image": "/images/product_photos/lucky_girl.png",
     "description": "Lucky girl illustration. Risograph printed, 5.5 x 8.5 inches."
   },
@@ -224,6 +249,8 @@
     },
     "price": "$15.00",
     "inventory": 10,
+    "size": "small",
+    "new": true,
     "image": "/images/lightbg/blueberries_lightbg.png",
     "description": "Blueberries illustration. Risograph printed, 5.5 x 8.5 inches."
   },
@@ -236,6 +263,8 @@
     },
     "price": "$15.00",
     "inventory": 10,
+    "size": "small",
+    "new": true,
     "image": "/images/lightbg/frogs_lightbg.png",
     "description": "Frog dance illustration. Risograph printed, 5.5 x 8.5 inches."
   },
@@ -248,6 +277,8 @@
     },
     "price": "$15.00",
     "inventory": 10,
+    "size": "small",
+    "new": true,
     "image": "/images/lightbg/roadside_lightbg.png",
     "description": "Roads illustration. Risograph printed, 5.5 x 8.5 inches."
   },

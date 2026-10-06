@@ -22,6 +22,16 @@ const nextConfig = {
   // Image optimization is left on: `unoptimized: true` was required for the
   // static export on main, but Vercel serves this branch dynamically and the
   // product photography is several MB per file straight off a camera.
+  images: {
+    // Gallery images added through /admin live in Vercel Blob rather than in
+    // the repo, so the optimizer has to be allowed to fetch them.
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**.public.blob.vercel-storage.com',
+      },
+    ],
+  },
 
   webpack: (config) => {
     config.module.rules.push({

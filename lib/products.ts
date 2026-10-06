@@ -14,9 +14,16 @@ export interface Product {
   title: string
   price: string
   inventory: number
+  /** Print size bucket for the shop filter. Omitted for non-prints (e.g. zines). */
+  size?: ProductSize
+  /** Shows a "new" badge on the shop card. */
+  new?: boolean
   image: string
   description: string
 }
+
+export const PRODUCT_SIZES = ["small", "medium", "large"] as const
+export type ProductSize = (typeof PRODUCT_SIZES)[number]
 
 export const products = productsData as Product[]
 

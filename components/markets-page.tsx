@@ -1,61 +1,22 @@
 import Image from "next/image"
 import Link from "next/link"
 
-const base = '';
+import { COLUMN_CLASSES } from "@/lib/gallery"
+import { readGallery } from "@/lib/gallery-store"
 
-const artSections = [
-  {
-    title: "folk + flora",
-    cols: "columns-1 md:columns-3",
-    images: [
-      { src: "/images/double_blossom_light.png", alt: "double blossom print" },
-      { src: "/images/walk02.png", alt: "lakeside walk print" },
-      { src: "/images/talisman_combo_2a.png", alt: "talisman prints combo" },
-      { src: "/images/walk4.png", alt: "autumn walk print" },
-      { src: "/images/double_clover_light.png", alt: "double clover print" },
-      { src: "/images/talisman_combo_2b.png", alt: "talisman prints combo" },
-    ],
-  },
-  {
-    title: "risograph prints",
-    cols: "columns-1 md:columns-4",
-    images: [
-      { src: "/images/duckstack.png", alt: "duck stack print" },
-      { src: "/images/acnl.png", alt: "fish of animal crossing print" },
-      { src: "/images/roadside.png", alt: "roadside risograph landscape print" },
-      { src: "/images/nishiki.png", alt: "nishiki print" },
-      { src: "/images/frogs.png", alt: "frogs illustration" },
-      { src: "/images/tiger.jpg", alt: "tiger risograph print" },
-      { src: "/images/bloom.png", alt: "bloom risograph print" },
-      { src: "/images/angel.png", alt: "angel print" },
-      { src: "/images/cat.png", alt: "cat brush drawing" },
-      { src: "/images/blueberries.png", alt: "blueberries illustration" },
-      { src: "/images/duckduckduck.png", alt: "duck duck duck print" },
-      { src: "/images/apple_worm.png", alt: "apple worm illustration" },
-    ],
-  },
-  {
-    title: "handmade comics and zines",
-    cols: "columns-1 md:columns-3",
-    images: [
-      { src: "/images/p8.jpg", alt: "crossed wires comic spread" },
-      { src: "/images/crossed_wires.png", alt: "crossed wires risograph minicomic cover" },
-      { src: "/images/comic2.jpg", alt: "comic page" },
-      { src: "/images/p6.jpg", alt: "crossed wires comic spread" },
-      { src: "/images/comic3.jpg", alt: "comic page" },
-      { src: "/images/comic.png", alt: "comic page" },
-    ],
-  },
-]
+const base = '';
 
 const marketShots = [
   { src: "/images/markets/tcaf2026.png", alt: "fishlooker booth at toronto comic arts festival 2026" },
-  { src: "/images/markets/booth2.jpg", alt: "outdoor market booth" },
+  { src: "/images/markets/booth3.jpg", alt: "fishlooker booth of risograph prints and zines at an outdoor market" },
   { src: "/images/markets/booth1.jpg", alt: "tabling at an indoor art fair" },
   { src: "/images/markets/table2.jpg", alt: "table spread of prints, zines, and stickers" },
 ]
 
-export default function MarketsPage() {
+export default async function MarketsPage() {
+  // Editable from /admin; falls back to the seed in lib/gallery.ts.
+  const gallery = await readGallery()
+
   return (
     <div className="p-4 md:p-8 max-w-[2000px] mx-auto">
       {/* intro: text left, art gallery right */}
@@ -96,14 +57,14 @@ export default function MarketsPage() {
         </div>
 
         <div>
-          {artSections.map((section) => (
-            <div key={section.title} className="mb-8">
+          {gallery.sections.map((section) => (
+            <div key={section.id} className="mb-8">
               <p className="text-3xl font-bold tracking-tight border-b-2 border-dotted border-gray-900 pb-2 mb-5">{section.title}</p>
-              <div className={`${section.cols} gap-4`}>
+              <div className={`${COLUMN_CLASSES[section.maxColumns]} gap-4`}>
                 {section.images.map((img) => (
                   <div key={img.src} className="border border-gray-200 rounded-md p-2 mb-4 break-inside-avoid inline-block w-full">
                     <Image
-                      src={`${base}${img.src}`}
+                      src={img.src.startsWith("/") ? `${base}${img.src}` : img.src}
                       width={400}
                       height={400}
                       alt={img.alt}
@@ -138,6 +99,7 @@ export default function MarketsPage() {
         <div>
           <p className="text-2xl font-semibold">markets i&apos;ve vended at</p>
           <ul className="text-base mt-4">
+            <li>2026 nyc mid-autumn festival</li>
             <li>2026 toronto comic arts festival</li>
             <li>2026 newark art book fair</li>
             <li>2026 tiny arts market</li>
