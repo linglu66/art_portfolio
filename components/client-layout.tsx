@@ -53,38 +53,38 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
       <div className="flex flex-1 pt-16">
         {/* Sidebar - vertical on desktop, horizontal on mobile */}
         <aside className="fixed pt-1 top-16 left-0 bottom-0 w-[160px] border-r border-gray-200 bg-white z-10 overflow-y-auto flex-col justify-between hidden md:flex">
-          <nav className="p-4 space-y-4">
-            <div className="py-2 flex flex-col items-start">
+          <nav className="p-4 space-y-1">
+            <div className="py-1 flex flex-col items-start">
               <Link href="/" className="hover:underline flex flex-col items-start">
-                <Image src={`${base}/icons/home.png`} alt="Home icon" width={48} height={48} className="mb-2" />
+                <Image src={`${base}/icons/home.png`} alt="Home icon" width={48} height={48} className="mb-1" />
                 <span className="whitespace-nowrap">home</span>
               </Link>
             </div>
 
-            <div className="py-2 flex flex-col items-start">
+            <div className="py-1 flex flex-col items-start">
               <Link href="/comic" className="hover:underline flex flex-col items-start">
-                <Image src={`${base}/icons/comic.png`} alt="Comic icon" width={48} height={48} className="mb-2" />
-                <span className="whitespace-nowrap">comic</span>
+                <Image src={`${base}/icons/comic.png`} alt="Zines icon" width={48} height={48} className="mb-1" />
+                <span className="whitespace-nowrap">zines</span>
               </Link>
             </div>
 
-            <div className="py-2 flex flex-col items-start">
+            <div className="py-1 flex flex-col items-start">
               <Link href="https://www.yourworldoftext.com/~linglu66/" className="hover:underline flex flex-col items-start">
-                <Image src={`${base}/icons/note.png`} alt="Leave note icon" width={48} height={48} className="mb-2" />
+                <Image src={`${base}/icons/note.png`} alt="Leave note icon" width={48} height={48} className="mb-1" />
                 <span className="whitespace-nowrap">note</span>
               </Link>
             </div>
 
-            <div className="py-2 flex flex-col items-start">
+            <div className="py-1 flex flex-col items-start">
               <Link href="/shop" className="hover:underline flex flex-col items-start">
-                <Image src={`${base}/icons/shop.png`} alt="Shop icon" width={48} height={48} className="mb-2" />
+                <Image src={`${base}/icons/shop.png`} alt="Shop icon" width={48} height={48} className="mb-1" />
                 <span className="whitespace-nowrap">shop</span>
               </Link>
             </div>
 
-            <div className="py-2 flex flex-col items-start">
+            <div className="py-1 flex flex-col items-start">
               <Link href="/about" className="hover:underline flex flex-col items-start">
-                <Image src={`${base}/icons/note.png`} alt="About icon" width={48} height={48} className="mb-2" />
+                <Image src={`${base}/icons/note.png`} alt="About icon" width={48} height={48} className="mb-1" />
                 <span className="whitespace-nowrap">about</span>
               </Link>
             </div>
@@ -114,8 +114,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             <span className="text-xs">home</span>
           </Link>
           <Link href="/comic" className="hover:underline flex flex-col items-center justify-end gap-0.5">
-            <Image src={`${base}/icons/comic.png`} alt="Comic" width={24} height={24} />
-            <span className="text-xs">comic</span>
+            <Image src={`${base}/icons/comic.png`} alt="Zines" width={24} height={24} />
+            <span className="text-xs">zines</span>
           </Link>
           <Link href="https://www.yourworldoftext.com/~linglu66/" className="hover:underline flex flex-col items-center justify-end gap-0.5">
             <Image src={`${base}/icons/note.png`} alt="Note" width={24} height={24} />

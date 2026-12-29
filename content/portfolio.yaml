@@ -125,12 +125,17 @@ pieces:
 
   - id: tomorrow-comic
     title: tomorrow
+    zine: true
     cover: /images/tomorrow/tomorrow_cover.jpg
+    card: /images/tomorrow/tomorrow_card_flat.jpg
+    cardOpen: /images/tomorrow/tomorrow_open_flat.jpg
+    tagline: a comic about a breakup.
     images:
       - /images/tomorrow/tomorrow_cover
-      - /images/tomorrow/tomorrow_wip
-      - /images/tomorrow/tomorrow_spreads
-    description: "a breakup memoir \n \n risograph comic with a full color cover and blue interior pages"
+      - /images/tomorrow/tomorrow_wip_tall
+      - /images/tomorrow/tomorrow_spreads_1_flat
+      - /images/tomorrow/tomorrow_spreads_2_flat
+    description: risograph printed, with a color cover and blue inside pages. first run of 30 copies.
     category: illustration
     hasArrow: false
     aspectRatio: 3/4
@@ -139,8 +144,15 @@ pieces:
 
   - id: crossed-wires
     title: crossed wires
-    cover: /images/crossed_wires.png
+    zine: true
+    cover: /images/crossed_wires_cover.jpg
+    card: /images/crossed_wires_card_flat.jpg
+    cardOpen: /images/crossed_wires_open_flat.jpg
+    tagline: a comic about two kids building a robot in a small town.
+    # the cover is portrait and the spreads are landscape, so it sits beside two of them
+    tallFirst: true
     images:
+      - /images/crossed_wires_cover
       - /images/p1
       - /images/p2
       - /images/p3
@@ -149,10 +161,68 @@ pieces:
       - /images/p6
       - /images/p7
       - /images/p8
-    description: "2 color risograph minicomic in blue and scarlet \n \n a coming of age story and my first comic. printed at SVA risolab"
+    description: 2 color risograph in blue and scarlet, printed at SVA risolab. my first comic. 50 copies.
     category: illustration
     hasArrow: false
     aspectRatio: 4/3
+    backgroundColor: gray-100
+    hasDetailPage: true
+
+  - id: nyc-breakup-spots
+    title: nyc breakup spots
+    zine: true
+    cover: /images/breakup_spots/breakup_cover.jpg
+    card: /images/breakup_spots/breakup_card_nyc_flat.jpg
+    cardOpen: /images/breakup_spots/breakup_open_nyc_flat.jpg
+    tagline: a guide to breakup spots in new york.
+    tallFirst: true
+    images:
+      - /images/breakup_spots/breakup_cover
+      - /images/breakup_spots/breakup_spread_1
+      - /images/breakup_spots/breakup_spread_2
+      - /images/breakup_spots/breakup_page
+      - /images/breakup_spots/breakup_back
+    description: risograph printed. first edition of 30 in pink and blue, second edition of 50 in red and yellow.
+    sections:
+      - title: behind the scenes
+        text: other things i designed for it. posters and stickers asking people where they had a breakup, the pink and blue first edition, cards for submitting a spot anonymously, and a website that maps them.
+        images:
+          - /images/breakup_spots/breakup_collage_1.jpg
+          - /images/breakup_spots/breakup_collage_2.jpg
+    category: illustration
+    hasArrow: false
+    aspectRatio: 3/4
+    backgroundColor: gray-100
+    hasDetailPage: true
+
+  - id: figures-of-speech
+    title: figures of speech
+    zine: true
+    cover: /images/figures_of_speech/figures_front.jpg
+    card: /images/figures_of_speech/figures_card_water_flat.jpg
+    cardOpen: /images/figures_of_speech/figures_open_water_flat.jpg
+    tagline: a zine of figure drawings and writing.
+    images:
+      - /images/figures_of_speech/figures_front
+      - /images/figures_of_speech/figures_back
+    description: "risograph printed and hand bound. 25 copies.\n\ni was in a rut and doing a ton of figure drawing. it was routine, but it was also expressive. that time was monotonous, but it had focus and rigor too. it was its own kind of escape."
+    sections:
+      - images:
+          - /images/figures_of_speech/figures_hand_2.jpg
+          - /images/figures_of_speech/figures_flip.mp4
+          - /images/figures_of_speech/figures_hand_3.jpg
+      - title: original sketches
+        text: some of the drawings from my sketchbooks.
+        images:
+          - /images/figures_of_speech/figures_sketch_1.jpg
+          - /images/figures_of_speech/figures_sketch_2.jpg
+          - /images/figures_of_speech/figures_sketch_3.jpg
+          - /images/figures_of_speech/figures_sketch_4.jpg
+          - /images/figures_of_speech/figures_sketch_5.jpg
+          - /images/figures_of_speech/figures_sketch_6.jpg
+    category: illustration
+    hasArrow: false
+    aspectRatio: 3/4
     backgroundColor: gray-100
     hasDetailPage: true
 

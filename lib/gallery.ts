@@ -15,6 +15,8 @@ export interface GalleryImage {
   /** Either a repo path (`/images/foo.png`) or an absolute Blob URL. */
   src: string
   alt: string
+  /** Optional small caption shown on the image, like the market photos. */
+  label?: string
 }
 
 export interface GallerySection {
@@ -40,7 +42,7 @@ export const SEED_GALLERY: Gallery = {
     {
       id: "risograph-prints",
       title: "risograph prints",
-      maxColumns: 4,
+      maxColumns: 3,
       images: [
         { src: "/images/duckstack.png", alt: "duck stack print" },
         { src: "/images/acnl.png", alt: "fish of animal crossing print" },
@@ -73,16 +75,16 @@ export const SEED_GALLERY: Gallery = {
       title: "handmade comics and zines",
       maxColumns: 3,
       images: [
-        { src: "/images/tomorrow/tomorrow_cover.jpg", alt: "tomorrow, a breakup memoir, risograph comic cover" },
+        { src: "/images/tomorrow/tomorrow_cover.jpg", alt: "tomorrow, a breakup memoir, risograph comic cover", label: "tomorrow: a breakup memoir" },
         { src: "/images/tomorrow/tomorrow_wip.jpg", alt: "stacks of tomorrow comics being assembled" },
-        { src: "/images/tomorrow/tomorrow_spreads.jpg", alt: "three staggered spreads from the tomorrow comic" },
+        { src: "/images/tomorrow/tomorrow_spreads_1_flat.jpg", alt: "three staggered spreads from the tomorrow comic" },
         { src: "/images/figures_of_speech.jpg", alt: "front and back covers of the figures of speech sketch zine" },
         { src: "/images/p8.jpg", alt: "crossed wires comic spread" },
-        { src: "/images/crossed_wires.png", alt: "crossed wires risograph minicomic cover" },
+        { src: "/images/crossed_wires.png", alt: "crossed wires risograph minicomic cover", label: "crossed wires: a coming of age comic" },
         { src: "/images/comic2.jpg", alt: "comic page" },
         { src: "/images/p6.jpg", alt: "crossed wires comic spread" },
         { src: "/images/comic3.jpg", alt: "comic page" },
-        { src: "/images/comic.png", alt: "comic page" },
+        { src: "/images/comic.png", alt: "comic page", label: "comic dailies: little diary comics" },
       ],
     },
   ],
@@ -123,7 +125,11 @@ export function parseGallery(input: unknown): Gallery | null {
         if (typeof rawImg !== "object" || rawImg === null) continue
         const img = rawImg as Record<string, unknown>
         if (typeof img.src !== "string" || !isAllowedSrc(img.src)) continue
-        images.push({ src: img.src, alt: typeof img.alt === "string" ? img.alt : "" })
+        images.push({
+          src: img.src,
+          alt: typeof img.alt === "string" ? img.alt : "",
+          ...(typeof img.label === "string" && img.label ? { label: img.label } : {}),
+        })
       }
     }
 

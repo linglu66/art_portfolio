@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
+import ImageLightbox, { ZoomButton } from "@/components/image-lightbox"
 import { COLUMN_CLASSES } from "@/lib/gallery"
 import { readGallery } from "@/lib/gallery-store"
 
@@ -25,6 +26,7 @@ export default async function MarketsPage() {
   const gallery = await readGallery()
 
   return (
+    <ImageLightbox>
     <div className="p-4 md:p-8 max-w-[2000px] mx-auto">
       {/* intro: text left, art gallery right */}
       <div className="grid md:grid-cols-[1fr_5fr] gap-6 md:gap-8">
@@ -72,13 +74,20 @@ export default async function MarketsPage() {
               <div className={`${COLUMN_CLASSES[section.maxColumns]} gap-4`}>
                 {section.images.map((img) => (
                   <div key={img.src} className="border border-gray-200 rounded-md p-2 mb-4 break-inside-avoid inline-block w-full">
-                    <Image
-                      src={img.src.startsWith("/") ? `${base}${img.src}` : img.src}
-                      width={400}
-                      height={400}
-                      alt={img.alt}
-                      className="w-full h-auto rounded-md"
-                    />
+                    <ZoomButton src={img.src} alt={img.alt}>
+                      <Image
+                        src={img.src.startsWith("/") ? `${base}${img.src}` : img.src}
+                        width={400}
+                        height={400}
+                        alt={img.alt}
+                        className="w-full h-auto rounded-md"
+                      />
+                      {img.label && (
+                        <span className="absolute bottom-2 left-2 rounded-md bg-white/90 px-2 py-1 text-xs md:text-sm">
+                          {img.label}
+                        </span>
+                      )}
+                    </ZoomButton>
                   </div>
                 ))}
               </div>
@@ -91,7 +100,7 @@ export default async function MarketsPage() {
       <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1200px)_minmax(220px,1fr)] lg:items-start">
         <div className="grid grid-cols-2 gap-4 md:grid-cols-[1fr_0.8fr_0.8fr] md:grid-rows-2 md:aspect-[1200/930]">
           <div className="col-span-2 aspect-[1/2] md:col-span-1 md:row-span-2 md:aspect-auto border border-gray-200 rounded-md p-2">
-            <div className="relative h-full overflow-hidden rounded-md">
+            <ZoomButton src={marketFocus.src} alt={marketFocus.alt} className="h-full overflow-hidden rounded-md">
               <Image
                 src={`${base}${marketFocus.src}`}
                 fill
@@ -102,11 +111,11 @@ export default async function MarketsPage() {
               <span className="absolute left-2 top-2 rounded-md bg-white/90 px-2 py-1 text-xs md:text-sm">
                 {marketFocus.label}
               </span>
-            </div>
+            </ZoomButton>
           </div>
           {marketShots.map((img) => (
             <div key={img.src} className="aspect-[3/4] md:aspect-auto border border-gray-200 rounded-md p-2">
-              <div className="relative h-full overflow-hidden rounded-md">
+              <ZoomButton src={img.src} alt={img.alt} className="h-full overflow-hidden rounded-md">
                 <Image
                   src={`${base}${img.src}`}
                   fill
@@ -119,7 +128,7 @@ export default async function MarketsPage() {
                     {img.label}
                   </span>
                 )}
-              </div>
+              </ZoomButton>
             </div>
           ))}
         </div>
@@ -158,18 +167,20 @@ export default async function MarketsPage() {
         <div className="grid md:grid-cols-2 gap-8 mt-4">
           <div>
             <div className="border border-gray-200 rounded-md p-2">
-              <Image
-                src={`${base}/images/workshops/accordion_zine/cover.png`}
-                width={480}
-                height={270}
-                alt="cut + connected: making your own accordion zine, at jersey art book fair"
-                className="w-full h-auto rounded-md"
-              />
+              <ZoomButton src="/images/workshops/accordion_zine/cover.png" alt="cut + connected: making your own accordion zine, at jersey art book fair">
+                <Image
+                  src={`${base}/images/workshops/accordion_zine/cover.png`}
+                  width={480}
+                  height={270}
+                  alt="cut + connected: making your own accordion zine, at jersey art book fair"
+                  className="w-full h-auto rounded-md"
+                />
+              </ZoomButton>
             </div>
             <div className="grid grid-cols-2 gap-4 mt-4">
               {["/images/workshops/accordion_zine/photo2.jpg", "/images/workshops/accordion_zine/photo3.jpg"].map((src) => (
                 <div key={src} className="border border-gray-200 rounded-md p-2">
-                  <div className="relative aspect-square">
+                  <ZoomButton src={src} alt="accordion zines made at the workshop" className="aspect-square">
                     <Image
                       src={`${base}${src}`}
                       fill
@@ -177,7 +188,7 @@ export default async function MarketsPage() {
                       className="object-cover rounded-md"
                       sizes="(max-width: 768px) 50vw, 25vw"
                     />
-                  </div>
+                  </ZoomButton>
                 </div>
               ))}
             </div>
@@ -190,18 +201,20 @@ export default async function MarketsPage() {
           </div>
           <div>
             <div className="border border-gray-200 rounded-md p-2">
-              <Image
-                src={`${base}/images/workshops/cyberdeck/cover.png`}
-                width={480}
-                height={270}
-                alt="build your own cyberdeck, presented by aci-d club"
-                className="w-full h-auto rounded-md"
-              />
+              <ZoomButton src="/images/workshops/cyberdeck/cover.png" alt="build your own cyberdeck, presented by aci-d club">
+                <Image
+                  src={`${base}/images/workshops/cyberdeck/cover.png`}
+                  width={480}
+                  height={270}
+                  alt="build your own cyberdeck, presented by aci-d club"
+                  className="w-full h-auto rounded-md"
+                />
+              </ZoomButton>
             </div>
             <div className="grid grid-cols-2 gap-4 mt-4">
               {["/images/workshops/cyberdeck/photo1.png", "/images/workshops/cyberdeck/recap.png"].map((src) => (
                 <div key={src} className="border border-gray-200 rounded-md p-2">
-                  <div className="relative aspect-square">
+                  <ZoomButton src={src} alt="cyberdeck workshop: circuit prototyping with sensors and screens" className="aspect-square">
                     <Image
                       src={`${base}${src}`}
                       fill
@@ -209,7 +222,7 @@ export default async function MarketsPage() {
                       className="object-cover rounded-md"
                       sizes="(max-width: 768px) 50vw, 25vw"
                     />
-                  </div>
+                  </ZoomButton>
                 </div>
               ))}
             </div>
@@ -223,5 +236,6 @@ export default async function MarketsPage() {
         </div>
       </div>
     </div>
+    </ImageLightbox>
   )
 }

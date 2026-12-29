@@ -7,7 +7,7 @@ const speechTexts = {
   '/': ['...hello...', 'hm...', 'welcome... i guess...'],
   '/about': ['ahhhhhhhhh!', 'this is the about page', '...i love making art....'],
   '/shop': ['prints for sale!', 'all items ship free in the US'],
-  '/comic': ['here are my comics', 'sequential art is fun','O__O'],
+  '/comic': ['here are my zines', 'sequential art is fun','O__O'],
   '/powered-off': ['system offline', 'power down mode', 'see you later!'],
   'default': ['stop hovering over me...O_O']
 };

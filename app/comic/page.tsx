@@ -11,6 +11,12 @@ interface PortfolioPiece {
   id: string;
   title: string;
   cover: string;
+  /** Square image for the comic page: the cover sitting on a background. */
+  card?: string;
+  /** Same background with the zine open. Shown on hover. */
+  cardOpen?: string;
+  tagline?: string;
+  zine?: boolean;
   images: string[];
   description: string;
   category: string;
@@ -36,55 +42,70 @@ export default function ComicPage() {
     setSelectedPiece(null)
   }
 
-  // Filter for comic works
-  const comicPieces = portfolioData.pieces.filter((piece: PortfolioPiece) =>
-    piece.title.toLowerCase().includes('comic') ||
-    piece.title.toLowerCase().includes('crossed') ||
-    piece.title.toLowerCase().includes('featherweight') ||
-    piece.id.includes('comic')
-  )
+  // Mark a piece `zine: true` in content/portfolio.yaml to show it here.
+  const zinePieces = portfolioData.pieces.filter((piece: PortfolioPiece) => piece.zine)
 
   return (
     <div>
       <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-[1400px]">
-        {comicPieces.map((piece: PortfolioPiece) => (
+        {zinePieces.map((piece: PortfolioPiece) => (
           piece.hasDetailPage ? (
-            <Link key={piece.id} href={`/piece/${piece.id}`} className="border border-gray-200 rounded-md p-2 relative block w-full hover:border-gray-300 hover:shadow-md transition-all duration-200 hover:-translate-y-1">
-              <div className="aspect-square bg-gray-100 rounded-md flex items-center justify-center">
-                <div className="relative w-[58%] h-[58%]">
+            <Link key={piece.id} href={`/piece/${piece.id}`} className="group border border-gray-200 rounded-md p-2 relative block w-full hover:border-gray-300">
+              <div className="relative aspect-square bg-gray-100 rounded-md overflow-hidden">
+                <Image
+                  src={`${base}${piece.card ?? piece.cover}`}
+                  fill
+                  alt={`${piece.title} cover`}
+                  className={piece.card ? "object-cover" : "object-contain p-[20%]"}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                {piece.cardOpen && (
                   <Image
-                    src={`${base}${piece.cover}`}
+                    src={`${base}${piece.cardOpen}`}
                     fill
-                    alt={piece.description}
-                    className="object-contain"
-                    sizes="(max-width: 768px) 60vw, 30vw"
+                    alt=""
+                    className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
-                </div>
+                )}
               </div>
               <div className="mt-2 flex justify-between items-center">
-                <div>{piece.title}</div>
+                <div>
+                  <p>{piece.title}</p>
+                  {piece.tagline && <p className="text-sm text-gray-600 mt-1">{piece.tagline}</p>}
+                </div>
                 {piece.hasArrow && <ArrowRight size={18} />}
               </div>
             </Link>
           ) : (
             <div
               key={piece.id}
-              className="border border-gray-200 rounded-md p-2 relative block w-full cursor-pointer hover:border-gray-300 hover:shadow-md transition-all duration-200 hover:-translate-y-1"
+              className="group border border-gray-200 rounded-md p-2 relative block w-full cursor-pointer hover:border-gray-300"
               onClick={() => handlePieceClick(piece)}
             >
-              <div className="aspect-square bg-gray-100 rounded-md flex items-center justify-center">
-                <div className="relative w-[58%] h-[58%]">
+              <div className="relative aspect-square bg-gray-100 rounded-md overflow-hidden">
+                <Image
+                  src={`${base}${piece.card ?? piece.cover}`}
+                  fill
+                  alt={`${piece.title} cover`}
+                  className={piece.card ? "object-cover" : "object-contain p-[20%]"}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                {piece.cardOpen && (
                   <Image
-                    src={`${base}${piece.cover}`}
+                    src={`${base}${piece.cardOpen}`}
                     fill
-                    alt={piece.description}
-                    className="object-contain"
-                    sizes="(max-width: 768px) 60vw, 30vw"
+                    alt=""
+                    className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                   />
-                </div>
+                )}
               </div>
               <div className="mt-2 flex justify-between items-center">
-                <div>{piece.title}</div>
+                <div>
+                  <p>{piece.title}</p>
+                  {piece.tagline && <p className="text-sm text-gray-600 mt-1">{piece.tagline}</p>}
+                </div>
                 {piece.hasArrow && <ArrowRight size={18} />}
               </div>
             </div>
