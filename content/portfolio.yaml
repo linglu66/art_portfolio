@@ -123,6 +123,20 @@ pieces:
     backgroundColor: yellow-50
     hasDetailPage: false
 
+  - id: tomorrow-comic
+    title: tomorrow
+    cover: /images/tomorrow/tomorrow_cover.jpg
+    images:
+      - /images/tomorrow/tomorrow_cover
+      - /images/tomorrow/tomorrow_wip
+      - /images/tomorrow/tomorrow_spreads
+    description: "a breakup memoir \n \n risograph comic with a full color cover and blue interior pages"
+    category: illustration
+    hasArrow: false
+    aspectRatio: 3/4
+    backgroundColor: gray-100
+    hasDetailPage: true
+
   - id: crossed-wires
     title: crossed wires
     cover: /images/crossed_wires.png

@@ -6,11 +6,18 @@ import { readGallery } from "@/lib/gallery-store"
 
 const base = '';
 
-const marketShots = [
-  { src: "/images/markets/tcaf2026.png", alt: "fishlooker booth at toronto comic arts festival 2026" },
-  { src: "/images/markets/booth3.jpg", alt: "fishlooker booth of risograph prints and zines at an outdoor market" },
-  { src: "/images/markets/booth1.jpg", alt: "tabling at an indoor art fair" },
-  { src: "/images/markets/table2.jpg", alt: "table spread of prints, zines, and stickers" },
+const marketFocus = {
+  src: "/images/markets/renegade_nyc_2026_tall.jpg",
+  alt: "ling at the fishlooker booth at renegade craft fair nyc 2026",
+  label: "nyc renegade 2026",
+}
+
+const marketShots: { src: string; alt: string; label?: string; position?: string }[] = [
+  { src: "/images/markets/renegade_2026.jpg", alt: "ling at the fishlooker booth at renegade craft fair chicago 2026", label: "chicago renegade 2026", position: "object-[50%_42%]" },
+  { src: "/images/markets/tcaf_2026.jpg", alt: "fishlooker booth at toronto comic arts festival 2026", label: "tcaf 2026", position: "object-[31%_50%]" },
+  { src: "/images/markets/booth1.jpg", alt: "ling tabling at jersey art book fair 2026", label: "jersey art book fair 2026", position: "object-[50%_35%]" },
+  // scaled up so the crop matches the tighter square it had before
+  { src: "/images/markets/table2.jpg", alt: "table spread of prints, zines, and stickers", position: "scale-[1.33]" },
 ]
 
 export default async function MarketsPage() {
@@ -21,18 +28,17 @@ export default async function MarketsPage() {
     <div className="p-4 md:p-8 max-w-[2000px] mx-auto">
       {/* intro: text left, art gallery right */}
       <div className="grid md:grid-cols-[1fr_5fr] gap-6 md:gap-8">
-        <div className="text-base md:text-lg md:sticky md:top-8 md:self-start">
+        <div className="text-sm md:text-base md:sticky md:top-8 md:self-start">
           <p className="text-3xl font-semibold">hello!</p>
           <p className="mt-4 mb-4">
             i&apos;m ling (fishlooker), an illustrator and comic artist in
             new york.
           </p>
           <p className="mb-4">
-            i make risograph prints, handmade comics, and zines populated by
-            wacky animals, tangled flora, and the folk motifs and textile
-            patterns from home. my work runs on nostalgia and brightness, and
-            aims for the feeling of a deep exhale. available for commissions
-            and illustration projects — <a href="mailto:hello@fishlooker.com" className="underline">get in touch</a>.
+            i make risograph prints, handmade comics, and zines full of odd
+            little animals, tangled plants, and patterns inspired by the folk
+            art and textiles i grew up with. i like making things that feel
+            bright, warm, and a little nostalgic.
           </p>
           <p className="font-semibold mb-2">merch</p>
           <ul className="mb-6 list-disc list-inside">
@@ -52,14 +58,17 @@ export default async function MarketsPage() {
             </li>
           </ul>
           <p className="font-semibold mb-1">wholesale</p>
-          <p className="mb-1 text-base">order my prints and zines wholesale on faire:</p>
-          <a href="https://fishlooker.faire.com" className="underline text-base" target="_blank" rel="noopener noreferrer">fishlooker.faire.com</a>
+          <p className="mb-1 text-sm">order my prints and zines wholesale on faire:</p>
+          <a href="https://fishlooker.faire.com" className="underline text-sm" target="_blank" rel="noopener noreferrer">fishlooker.faire.com</a>
         </div>
 
         <div>
-          {gallery.sections.map((section) => (
+          {gallery.sections.map((section, i) => (
             <div key={section.id} className="mb-8">
-              <p className="text-3xl font-bold tracking-tight border-b-2 border-dotted border-gray-900 pb-2 mb-5">{section.title}</p>
+              {/* risograph prints needs no heading when it leads the page */}
+              {!(i === 0 && section.id === "risograph-prints") && (
+                <p className="text-3xl font-bold tracking-tight border-b-2 border-dotted border-gray-900 pb-2 mb-5">{section.title}</p>
+              )}
               <div className={`${COLUMN_CLASSES[section.maxColumns]} gap-4`}>
                 {section.images.map((img) => (
                   <div key={img.src} className="border border-gray-200 rounded-md p-2 mb-4 break-inside-avoid inline-block w-full">
@@ -78,19 +87,38 @@ export default async function MarketsPage() {
         </div>
       </div>
 
-      {/* markets: shots left, list right */}
-      <div className="grid md:grid-cols-[2fr_1fr] gap-8 mt-12">
-        <div className="grid grid-cols-2 gap-4 content-start">
+      {/* markets: photos left (one tall in focus, the rest 2x2), text right */}
+      <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1200px)_minmax(220px,1fr)] lg:items-start">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-[1fr_0.8fr_0.8fr] md:grid-rows-2 md:aspect-[1200/930]">
+          <div className="col-span-2 aspect-[1/2] md:col-span-1 md:row-span-2 md:aspect-auto border border-gray-200 rounded-md p-2">
+            <div className="relative h-full overflow-hidden rounded-md">
+              <Image
+                src={`${base}${marketFocus.src}`}
+                fill
+                alt={marketFocus.alt}
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 460px"
+              />
+              <span className="absolute left-2 top-2 rounded-md bg-white/90 px-2 py-1 text-xs md:text-sm">
+                {marketFocus.label}
+              </span>
+            </div>
+          </div>
           {marketShots.map((img) => (
-            <div key={img.src} className="border border-gray-200 rounded-md p-2">
-              <div className="relative aspect-square">
+            <div key={img.src} className="aspect-[3/4] md:aspect-auto border border-gray-200 rounded-md p-2">
+              <div className="relative h-full overflow-hidden rounded-md">
                 <Image
                   src={`${base}${img.src}`}
                   fill
                   alt={img.alt}
-                  className="object-cover rounded-md"
-                  sizes="(max-width: 768px) 50vw, 25vw"
+                  className={`object-cover ${img.position ?? ""}`}
+                  sizes="(max-width: 768px) 50vw, 370px"
                 />
+                {img.label && (
+                  <span className="absolute bottom-2 left-2 rounded-md bg-white/90 px-2 py-1 text-xs md:text-sm">
+                    {img.label}
+                  </span>
+                )}
               </div>
             </div>
           ))}
@@ -98,15 +126,25 @@ export default async function MarketsPage() {
 
         <div>
           <p className="text-2xl font-semibold">markets i&apos;ve vended at</p>
-          <ul className="text-base mt-4">
-            <li>2026 nyc mid-autumn festival</li>
-            <li>2026 toronto comic arts festival</li>
-            <li>2026 newark art book fair</li>
-            <li>2026 tiny arts market</li>
-            <li>2025 newark zine fest</li>
-            <li>2025 SVA print slam</li>
-            <li>2025 jersey art book fair</li>
-            <li>2024 nyc zine fest</li>
+          <p className="text-base mt-2">
+            i love meeting people at illustration, art book, anime, and craft
+            markets. most of my work is $15 to $30.
+          </p>
+          <p className="font-semibold mt-6">2026</p>
+          <ul className="text-base mt-1">
+            <li>renegade craft fair chicago</li>
+            <li>renegade craft fair nyc</li>
+            <li>nyc mid-autumn festival</li>
+            <li>toronto comic arts festival</li>
+            <li>jersey art book fair</li>
+            <li>newark art book fair</li>
+            <li>tiny arts market</li>
+          </ul>
+          <p className="font-semibold mt-4">prior</p>
+          <ul className="text-base mt-1">
+            <li>newark zine fest</li>
+            <li>SVA print slam</li>
+            <li>nyc zine fest</li>
           </ul>
         </div>
       </div>
